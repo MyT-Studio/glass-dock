@@ -1,0 +1,19 @@
+{
+  "name": "glass-dock",
+  "productName": "Glass Dock",
+  "version": "0.2.0",
+  "description": "درج جانبي زجاجي لاختصارات التطبيقات والملفات على ويندوز — عربي/إنجليزي",
+  "author": "MyT Studio",
+  "license": "MIT",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:arm64": "electron-packager . GlassDock --platform=win32 --arch=arm64 --out=../dist --overwrite --asar=false --icon=../build/icon.ico --executable-name=GlassDock --app-copyright=\"© 2026 MyT Studio\" --app-version=0.2.0 --ignore=\"^/data\" --ignore=\"^/node_modules\"",
+    "build:x64": "electron-packager . GlassDock --platform=win32 --arch=x64 --out=../dist --overwrite --asar=false --icon=../build/icon.ico --executable-name=GlassDock --app-copyright=\"© 2026 MyT Studio\" --app-version=0.2.0 --ignore=\"^/data\" --ignore=\"^/node_modules\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  }
+}

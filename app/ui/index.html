@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرج الزجاجي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-side="right" data-theme="dark">
+  <div id="peek" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div id="glass" aria-hidden="true">
+    <div class="g g-dock"></div>
+    <div class="g g-panel"></div>
+  </div>
+
+  <nav id="dock" aria-label="قائمة الوصول السريع">
+    <div id="list"></div>
+    <div id="empty">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>أفلت هنا</span>
+    </div>
+    <div id="tail"></div>
+  </nav>
+
+  <section id="panel" aria-hidden="true"></section>
+
+  <div id="trash" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/>
+      <path d="M10 11v5M14 11v5"/>
+    </svg>
+    <span>إزالة</span>
+  </div>
+
+  <div id="tip" role="tooltip"></div>
+  <div id="movehint">اسحب المقبض إلى أي طرف وأي موضع — ثم أفلته</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

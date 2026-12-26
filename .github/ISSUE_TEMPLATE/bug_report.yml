@@ -1,0 +1,64 @@
+name: Bug report
+description: Something broke or did not do what you expected
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report. Please **do not** paste personal file paths or your username — replace them with `C:\...` if they appear.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Which build did you download?
+      options:
+        - GlassDock-win-x64
+        - GlassDock-win-arm64
+        - Built from source
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Adding items by drag & drop
+        - Removing items (drag to the remove box)
+        - Folders (merge / open / unpack)
+        - Start menu apps panel
+        - Hiding / showing, or fullscreen silencing
+        - Free move / edges
+        - Language (Arabic / English)
+        - Launch or run at Windows startup
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. I expected ... but I saw ...
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots or any error text you saw.
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Before sending
+      options:
+        - label: I did not turn off Windows Defender or any security protection while troubleshooting
+          required: true

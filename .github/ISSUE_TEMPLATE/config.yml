@@ -1,0 +1,4 @@
+contact_links:
+  - name: Download the latest version
+    url: https://github.com/MyT-Studio/glass-dock/releases/latest
+    about: Get the newest ZIP before opening an issue
