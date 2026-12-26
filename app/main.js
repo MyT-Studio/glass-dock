@@ -374,31 +374,47 @@ function setFullscreen(v) {
 
 const iconJobs = new Map();
 
+/* حدّ لتشغيل سكربتات الأيقونات معاً: تشغيل عشرات نسخ powershell دفعة واحدة يُغرق الجهاز */
+const PS_MAX = 8;
+let psActive = 0;
+const psWait = [];
+function psSlot() {
+  if (psActive < PS_MAX) { psActive++; return Promise.resolve(); }
+  return new Promise(res => psWait.push(res));
+}
+function psFree() {
+  psActive = Math.max(0, psActive - 1);
+  const nx = psWait.shift();
+  if (nx) { psActive++; nx(); }
+}
+
 function iconName(p) {
   return crypto.createHash('md5').update(String(p).toLowerCase()).digest('hex').slice(0, 16) + '.png';
 }
 
 function trimIcon(file) {
-  return new Promise(res => {
+  return psSlot().then(() => new Promise(res => {
     let ps;
     try {
       ps = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(SCRIPTS, 'trimicon.ps1'), '-Path', file], { windowsHide: true });
-    } catch { res(); return; }
-    ps.on('exit', () => res());
-    ps.on('error', () => res());
-  });
+    } catch { psFree(); res(); return; }
+    const fin = () => { psFree(); res(); };
+    ps.on('exit', fin);
+    ps.on('error', fin);
+  }));
 }
 
 function iconFor(p) {
   const file = path.join(ICONS, iconName(p));
   if (fs.existsSync(file) && fs.statSync(file).size > 0) return Promise.resolve(file);
   if (iconJobs.has(file)) return iconJobs.get(file);
-  const job = new Promise(resolve => {
+  const job = psSlot().then(() => new Promise(resolve => {
     let ps;
     try {
       ps = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(SCRIPTS, 'icon.ps1'), '-Source', p, '-OutPng', file], { windowsHide: true });
-    } catch { resolve(null); return; }
+    } catch { psFree(); resolve(null); return; }
     const done = () => {
+      psFree();
       try { iconJobs.delete(file); } catch {}
       const ok = fs.existsSync(file) && fs.statSync(file).size > 0;
       if (!ok) { resolve(null); return; }
@@ -408,8 +424,8 @@ function iconFor(p) {
       });
     };
     ps.on('exit', done);
-    ps.on('error', () => { try { iconJobs.delete(file); } catch {} resolve(null); });
-  });
+    ps.on('error', () => { psFree(); try { iconJobs.delete(file); } catch {} resolve(null); });
+  }));
   iconJobs.set(file, job);
   return job;
 }
@@ -423,13 +439,14 @@ function iconForUwp(aumid) {
   const file = path.join(ICONS, iconName(key));
   if (fs.existsSync(file) && fs.statSync(file).size > 0) return Promise.resolve(file);
   if (iconJobs.has(file)) return iconJobs.get(file);
-  const job = new Promise(resolve => {
+  const job = psSlot().then(() => new Promise(resolve => {
     let ps;
     try {
       const script = AUMID_RE.test(String(aumid)) ? 'uwpicon.ps1' : 'appicon.ps1';
       ps = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(SCRIPTS, script), '-Aumid', String(aumid), '-OutPng', file], { windowsHide: true });
-    } catch { resolve(null); return; }
+    } catch { psFree(); resolve(null); return; }
     const done = () => {
+      psFree();
       try { iconJobs.delete(file); } catch {}
       const ok = fs.existsSync(file) && fs.statSync(file).size > 0;
       if (!ok) { resolve(null); return; }
@@ -439,8 +456,8 @@ function iconForUwp(aumid) {
       });
     };
     ps.on('exit', done);
-    ps.on('error', () => { try { iconJobs.delete(file); } catch {} resolve(null); });
-  });
+    ps.on('error', () => { psFree(); try { iconJobs.delete(file); } catch {} resolve(null); });
+  }));
   iconJobs.set(file, job);
   return job;
 }

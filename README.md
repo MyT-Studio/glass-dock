@@ -23,8 +23,8 @@ A slim glass drawer on the edge of your Windows desktop — real apps, files and
 
 | File | Devices |
 |---|---|
-| `GlassDock-win-x64-v0.2.0.zip` | Most PCs (Intel / AMD) |
-| `GlassDock-win-arm64-v0.2.0.zip` | Snapdragon / ARM devices |
+| `GlassDock-win-x64-v0.2.1.zip` | Most PCs (Intel / AMD) |
+| `GlassDock-win-arm64-v0.2.1.zip` | Snapdragon / ARM devices |
 
 2. Extract to a permanent folder such as `C:\Tools\GlassDock` — don't run it from inside the ZIP.
 3. Run `GlassDock.exe` — the tongue appears on the right edge. Hover it to open the dock.

@@ -23,8 +23,8 @@
 
 | الملف | الأجهزة |
 |---|---|
-| `GlassDock-win-x64-v0.2.0.zip` | معظم الأجهزة (Intel / AMD) |
-| `GlassDock-win-arm64-v0.2.0.zip` | أجهزة Snapdragon / ARM |
+| `GlassDock-win-x64-v0.2.1.zip` | معظم الأجهزة (Intel / AMD) |
+| `GlassDock-win-arm64-v0.2.1.zip` | أجهزة Snapdragon / ARM |
 
 ٢. فكّ الضغط في مجلد ثابت، مثل `C:\Tools\GlassDock` — لا تشغّله من داخل ملف الـZIP المضغوط.
 
